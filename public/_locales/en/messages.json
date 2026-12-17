@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Extract Places — web pages to a local place list"
+  },
+  "extDesc": {
+    "message": "Capture Place, LocalBusiness and Restaurant details from any page into a local list. Export CSV, Markdown or JSON-LD. No account, no uploads."
+  },
+  "actionTitle": {
+    "message": "Open Extract Places"
+  },
+  "cmdOpen": {
+    "message": "Open the Extract Places side panel"
+  }
+}

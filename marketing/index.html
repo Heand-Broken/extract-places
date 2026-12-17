@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Extract Places store shot</title>
+    <style>
+      :root {
+        --bg: #f4f6fb; --ink: #1d2230; --ink2: #545c6e; --ink3: #8b93a3;
+        --line: rgba(29,34,48,.14); --accent: #3358c4;
+        --serif: Georgia, "Songti SC", serif;
+        --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+      body { background: var(--bg); display: flex; align-items: center; justify-content: center; gap: 64px; font-family: var(--sans); color: var(--ink); padding: 0 64px; }
+      .copy { width: 400px; flex: 0 0 auto; }
+      .kicker { font-size: 11px; letter-spacing: .16em; color: var(--accent); margin-bottom: 20px; }
+      h1 { font-family: var(--serif); font-size: 37px; line-height: 1.28; font-weight: 500; letter-spacing: -.01em; margin: 0 0 18px; white-space: pre-line; }
+      p { font-size: 14.5px; line-height: 1.85; color: var(--ink2); margin: 0; max-width: 34ch; text-wrap: pretty; }
+      .rule { width: 36px; height: 1px; background: var(--accent); margin: 26px 0 16px; opacity: .6; }
+      .foot { font-size: 11.5px; color: var(--ink3); }
+      .device { flex: 0 0 auto; width: 420px; height: 740px; border-radius: 13px; overflow: hidden; border: .5px solid var(--line); background: #f7f8fb; box-shadow: 0 14px 44px rgba(29,34,48,.13), 0 2px 6px rgba(29,34,48,.06); }
+      iframe { width: 100%; height: 100%; border: 0; display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <div class="kicker" id="kicker"></div>
+      <h1 id="head"></h1>
+      <div class="rule"></div>
+      <p id="body"></p>
+      <div style="margin-top:34px" class="foot">Extract Places · Local-first · Place pages to one list · Nothing leaves your browser</div>
+    </div>
+    <div class="device"><iframe id="app" title="Extract Places side panel"></iframe></div>
+    <script>
+      const SCENES = [
+        {
+          kicker: 'EXTRACT PLACES · CAPTURE ANY PLACE',
+          head: 'From place page\nto one list',
+          body: 'Open a business page, restaurant page or place listing and click once. Address, phone, hours, coordinates and ratings are read from structured data.',
+          src: '/preview/index.html?lang=en&theme=light&view=list',
+        },
+        {
+          kicker: 'LOCAL PLACE LIST',
+          head: 'One place for\nevery place',
+          body: 'Capture across sites into one local list. Duplicate addresses are merged automatically; missing fields stay blank.',
+          src: '/preview/index.html?lang=en&theme=light&view=list',
+        },
+        {
+          kicker: 'EXPORT · CSV, MARKDOWN OR JSON-LD',
+          head: 'Take the list\nwith you',
+          body: 'Copy the list, download CSV, Markdown or JSON-LD, or print it. Source URLs travel with every place.',
+          src: '/preview/index.html?lang=en&theme=light&view=export',
+        },
+        {
+          kicker: 'PRIVACY · LOCAL-FIRST',
+          head: 'No account.\nNo uploads. Ever.',
+          body: 'Parsing and export happen entirely in your browser. No tracking, no analytics, zero host permissions, nothing sent to a server.',
+          src: '/preview/index.html?lang=en&theme=dark&view=list',
+        },
+      ];
+      const i = Math.max(0, Math.min(SCENES.length - 1, Number(new URLSearchParams(location.search).get('scene') || 1) - 1));
+      const s = SCENES[i];
+      document.getElementById('kicker').textContent = s.kicker;
+      document.getElementById('head').textContent = s.head;
+      document.getElementById('body').textContent = s.body;
+      document.getElementById('app').src = s.src;
+    </script>
+  </body>
+</html>

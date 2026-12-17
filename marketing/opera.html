@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Opera shot</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:612px;height:408px;overflow:hidden}
+body{background:#e9edf5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px}
+.win{width:592px;height:388px;border-radius:7px;overflow:hidden;background:#fff;border:.5px solid rgba(35,35,31,.16);display:flex;flex-direction:column}
+.bar{height:28px;background:#eef1f6;border-bottom:.5px solid rgba(35,35,31,.1);display:flex;align-items:center;gap:6px;padding:0 9px}
+.dots{display:flex;gap:4px}.dot{width:7px;height:7px;border-radius:50%;background:#d5d2c9}
+.url{flex:1;height:16px;border-radius:8px;background:#fff;border:.5px solid rgba(35,35,31,.08);font-size:9px;color:#8f8c83;display:flex;align-items:center;padding:0 8px}
+.page{flex:1;display:flex;min-height:0}
+.art{width:172px;flex:0 0 auto;padding:14px 13px;background:#f7f8fb;border-right:.5px solid rgba(35,35,31,.1)}
+.k{font-size:8px;letter-spacing:.1em;color:#3358c4;margin-bottom:8px}
+.h{font-family:Georgia,serif;font-size:14px;line-height:1.35;font-weight:500;margin:0 0 9px}
+.ln{height:4px;background:#e9e5dc;border-radius:2px;margin-bottom:5px}.ln.s{width:64%}
+.saved{margin-top:13px;border:.5px dashed #7d9df0;background:#e8edfc;border-radius:5px;padding:5px 7px;font-size:8.5px;color:#1f3f9e;line-height:1.4}
+.panel{flex:1;min-width:0;background:#f7f8fb}iframe{width:100%;height:100%;border:0;display:block}
+</style></head><body>
+<div class="win"><div class="bar"><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="url" id="url"></div></div>
+<div class="page"><div class="art"><div class="k">CURRENT PAGE</div><div class="h" id="h"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="saved" id="saved"></div></div><div class="panel"><iframe id="app"></iframe></div></div></div>
+<script>
+const S=[
+{url:'any business or place page',h:'Place page to one list',saved:'Address, phone, hours, coordinates and ratings read from structured data — no copying, no uploads.',src:'/preview/index.html?lang=en&theme=light&view=list'},
+{url:'any business or place page',h:'Export one place list',saved:'Select places, align the fields, export CSV, Markdown or JSON-LD — all done locally.',src:'/preview/index.html?lang=en&theme=dark&view=export'}];
+const i=Math.max(0,Math.min(1,Number(new URLSearchParams(location.search).get('scene')||1)-1));
+document.getElementById('url').textContent=S[i].url;document.getElementById('h').textContent=S[i].h;document.getElementById('saved').textContent=S[i].saved;document.getElementById('app').src=S[i].src;
+</script></body></html>

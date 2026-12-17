@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "拾址 Extract — 地点信息变本地清单"
+  },
+  "extDesc": {
+    "message": "从任意网页采集 Place、LocalBusiness、Restaurant 的地址、电话、营业时间、坐标与评分，本地成单，导出 CSV / Markdown / JSON-LD。无账号、不上传、不猜测。"
+  },
+  "actionTitle": {
+    "message": "打开拾址 Extract"
+  },
+  "cmdOpen": {
+    "message": "打开拾址 Extract 侧边栏"
+  }
+}

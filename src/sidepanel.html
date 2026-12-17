@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extract Places</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name" id="brand">Extract Places</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="shortcut-hint" id="shortcut-hint">Alt+Shift+L</span>
+        </div>
+      </header>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-view="list" role="tab" type="button">Places</button>
+        <button class="tab" data-view="settings" role="tab" type="button">Settings</button>
+      </nav>
+      <main id="main" class="main" role="tabpanel"></main>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

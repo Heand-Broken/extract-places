@@ -1,0 +1,21 @@
+{
+  "name": "extract-places",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Extract Places - capture Place and LocalBusiness metadata from web pages into a local list",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:firefox": "node build.mjs --target=firefox",
+    "build:all": "node build.mjs && node build.mjs --target=firefox",
+    "dev": "node build.mjs --watch",
+    "pack": "node scripts/pack.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
